@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Страница сериала - Кинотека</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav container">
+            <a href="index.html" class="logo">Кинотека</a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html#movies">Фильмы</a></li>
+                <li><a href="index.html#series">Сериалы</a></li>
+                <li><a href="index.html#collections">Подборки</a></li>
+                <li><a href="index.html#genres">Жанры</a></li>
+                <li><a href="#" class="search-btn" id="searchBtn"><i class="fas fa-search"></i></a></li>
+                <li><a href="#" class="btn-subscribe" id="subscribeBtn">Подписка</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Поисковая панель -->
+    <div class="search-panel" id="searchPanel">
+        <div class="container">
+            <div class="search-wrapper">
+                <input type="text" class="search-input" id="searchInput" placeholder="Поиск фильмов и сериалов...">
+                <button class="search-submit"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- Модальное окно подписки -->
+    <div class="modal-overlay" id="subscribeModal">
+        <div class="modal-content">
+            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <h2>Оформите подписку</h2>
+            <p>Получите доступ ко всем фильмам и сериалам без рекламы</p>
+            <form class="subscribe-form" id="modalSubscribeForm">
+                <input type="email" placeholder="Ваш email" required>
+                <button type="submit" class="btn-primary">Подписаться</button>
+            </form>
+        </div>
+    </div>
+
+    <main>
+        <section class="movie-hero">
+            <div class="container">
+                <div class="movie-detail">
+                    <div class="movie-poster-large">
+                        <img src="https://via.placeholder.com/300x450/1a1a1a/e50914?text=Постер" alt="Постер сериала" id="moviePoster">
+                    </div>
+                    <div class="movie-info">
+                        <h1 id="movieTitle">Название сериала</h1>
+                        <div class="movie-meta">
+                            <span class="rating" id="movieRating"><i class="fas fa-star"></i> 8.5</span>
+                            <span class="genre" id="movieGenre">Драма</span>
+                            <span class="duration" id="movieSeasons">2 сезона</span>
+                            <span class="year" id="movieYear">2024</span>
+                        </div>
+                        <p class="movie-description" id="movieDescription">
+                            Описание сериала.
+                        </p>
+                        <button class="btn-primary watch-btn">Смотреть</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="reviews">
+            <div class="container">
+                <h2 class="section-title">Отзывы зрителей</h2>
+                <div class="reviews-list" id="reviewsList">
+                    <!-- Отзывы будут добавлены через JavaScript -->
+                </div>
+                
+                <div class="add-review">
+                    <h3>Оставить отзыв</h3>
+                    <form id="reviewForm">
+                        <div class="rating-select">
+                            <span>Ваша оценка:</span>
+                            <div class="stars">
+                                <i class="far fa-star" data-rating="1"></i>
+                                <i class="far fa-star" data-rating="2"></i>
+                                <i class="far fa-star" data-rating="3"></i>
+                                <i class="far fa-star" data-rating="4"></i>
+                                <i class="far fa-star" data-rating="5"></i>
+                            </div>
+                        </div>
+                        <textarea placeholder="Ваш отзыв..." required></textarea>
+                        <button type="submit" class="btn-primary">Отправить</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Кинотека. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

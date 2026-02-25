@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кинотека - онлайн кинотеатр</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav container">
+            <a href="index.html" class="logo">Кинотека</a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#movies">Фильмы</a></li>
+                <li><a href="#series">Сериалы</a></li>
+                <li><a href="#collections">Подборки</a></li>
+                <li><a href="#genres">Жанры</a></li>
+                <li><a href="#" class="search-btn" id="searchBtn"><i class="fas fa-search"></i></a></li>
+                <li><a href="#" class="btn-subscribe" id="subscribeBtn">Подписка</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Поисковая панель -->
+    <div class="search-panel" id="searchPanel">
+        <div class="container">
+            <div class="search-wrapper">
+                <input type="text" class="search-input" id="searchInput" placeholder="Поиск фильмов и сериалов...">
+                <button class="search-submit"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- Модальное окно подписки -->
+    <div class="modal-overlay" id="subscribeModal">
+        <div class="modal-content">
+            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <h2>Оформите подписку</h2>
+            <p>Получите доступ ко всем фильмам и сериалам без рекламы</p>
+            <form class="subscribe-form" id="modalSubscribeForm">
+                <input type="email" placeholder="Ваш email" required>
+                <button type="submit" class="btn-primary">Подписаться</button>
+            </form>
+        </div>
+    </div>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Лучшие фильмы и сериалы</h1>
+                <p>Огромная коллекция контента в невероятном качестве</p>
+                <a href="#collections" class="btn-primary">Начать просмотр</a>
+            </div>
+        </section>
+
+        <section id="collections" class="collections">
+            <div class="container">
+                <h2 class="section-title">Популярные подборки</h2>
+                <div class="collection-grid">
+                    <div class="collection-card">
+                        <div class="collection-info">
+                            <h3>Новинки 2026</h3>
+                            <p>25 фильмов и сериалов</p>
+                        </div>
+                    </div>
+                    <div class="collection-card">
+                        <div class="collection-info">
+                            <h3>По настроению</h3>
+                            <p>35 фильмов и сериалов</p>
+                        </div>
+                    </div>
+                    <div class="collection-card">
+                        <div class="collection-info">
+                            <h3>Лучшее за год</h3>
+                            <p>40 фильмов и сериалов</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Популярное сегодня -->
+        <section class="trending">
+            <div class="container">
+                <h2 class="section-title">Популярное сегодня</h2>
+                <div class="horizontal-scroll" id="trendingContainer">
+                    <!-- Популярное будет добавлено через JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <section id="movies" class="movies-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Фильмы</h2>
+                    <div class="scroll-controls">
+                        <button class="scroll-btn" id="scrollMoviesLeft"><i class="fas fa-chevron-left"></i></button>
+                        <button class="scroll-btn" id="scrollMoviesRight"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+                <div class="horizontal-scroll" id="moviesContainer">
+                    <!-- Фильмы будут добавлены через JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <section id="series" class="series-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Сериалы</h2>
+                    <div class="scroll-controls">
+                        <button class="scroll-btn" id="scrollSeriesLeft"><i class="fas fa-chevron-left"></i></button>
+                        <button class="scroll-btn" id="scrollSeriesRight"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+                <div class="horizontal-scroll" id="seriesContainer">
+                    <!-- Сериалы будут добавлены через JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Новинки кино -->
+        <section class="new-movies">
+            <div class="container">
+                <h2 class="section-title">Новинки кино</h2>
+                <div class="horizontal-scroll" id="newMoviesContainer">
+                    <!-- Новинки будут добавлены через JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Новинки сериалов -->
+        <section class="new-series">
+            <div class="container">
+                <h2 class="section-title">Новинки сериалов</h2>
+                <div class="horizontal-scroll" id="newSeriesContainer">
+                    <!-- Новинки будут добавлены через JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Рекомендуем посмотреть -->
+        <section class="recommended">
+            <div class="container">
+                <h2 class="section-title">Рекомендуем посмотреть</h2>
+                <div class="horizontal-scroll" id="recommendedContainer">
+                    <!-- Рекомендации будут добавлены через JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <section id="genres" class="genres">
+            <div class="container">
+                <h2 class="section-title">Фильмы по жанрам</h2>
+                <div class="genre-filters">
+                    <button class="genre-btn active" data-genre="all">Все</button>
+                    <button class="genre-btn" data-genre="action">Экшн</button>
+                    <button class="genre-btn" data-genre="comedy">Комедия</button>
+                    <button class="genre-btn" data-genre="drama">Драма</button>
+                    <button class="genre-btn" data-genre="sci-fi">Фантастика</button>
+                    <button class="genre-btn" data-genre="thriller">Триллер</button>
+                </div>
+                <div class="movies-grid" id="genreMovies"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Кинотека. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
